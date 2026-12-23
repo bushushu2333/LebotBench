@@ -1,5 +1,5 @@
 #!/bin/sh
-# Use an installed CPython only. main.py checks for a supported browser.
+# Use an installed CPython only.
 here=$(CDPATH= cd -P "$(dirname "$0")" && pwd) || exit 1
 PATH="$PATH:$HOME/.local/bin:/usr/local/bin"
 export PATH

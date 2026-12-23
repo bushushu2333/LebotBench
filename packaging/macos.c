@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
         if (strncmp(argv[j], "-psn_", 5)) args[i++] = argv[j];
     // Finder launches do not inherit a shell profile. Include the platform utilities used for system info.
     char *search = NULL;
-    if (asprintf(&search, "/usr/bin:/bin:/usr/sbin:/sbin:%s", getenv("PATH") ? getenv("PATH") : "/usr/bin") > 0) {
+    if (asprintf(&search, "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/bin:%s", getenv("PATH") ? getenv("PATH") : "/usr/bin") > 0) {
         setenv("PATH", search, 1);
         free(search);
     }

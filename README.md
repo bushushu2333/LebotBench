@@ -1,8 +1,10 @@
-# LebotBench
+# LebotBench 2.0
 
-**用 AI 干活，你的电脑有多快？** 让电脑找资料、改代码、操作网页，再看看同时做很多件事时，速度会怎样变化。跑完自动打开一份只保存在本机的报告。
+**用 AI 做开发，时间花在了哪里？** 先看电脑处理一项工作和同时做四项工作有多快。再选你自己的 AI，看它能做对几题、要等多久、同时开几个任务更合适。两份结果分开看。
 
-[官网](https://ailebot.cn/lebotbench/)　·　[四台电脑实测榜](https://ailebot.cn/lebotbench/#rank)　·　[所有发行版本](https://github.com/bushushu2333/LebotBench/releases)
+[官网](https://ailebot.cn/lebotbench/)　·　[四台电脑实测](https://ailebot.cn/lebotbench/#rank)　·　[对照两份报告](https://ailebot.cn/lebotbench/#compare)　·　[发行版本](https://github.com/bushushu2333/LebotBench/releases)
+
+**想测电脑的最佳表现，请先保存工作、接通电源、退出其他软件，再单独运行。** 如果想知道平时忙起来有多慢，可以按日常状态再测一次。程序不会帮你关软件。
 
 ## 下载后，双击就能测
 
@@ -10,39 +12,38 @@
 
 | 电脑 | 从 GitHub 下载 | 直接从官网下载 |
 | --- | --- | --- |
-| Mac · Apple 芯片 | [M 系列](https://github.com/bushushu2333/LebotBench/releases/download/v0.2.0/LebotBench-macOS-arm64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v0.2.0/LebotBench-macOS-arm64.zip) |
-| Mac · Intel | [Intel 版](https://github.com/bushushu2333/LebotBench/releases/download/v0.2.0/LebotBench-macOS-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v0.2.0/LebotBench-macOS-x64.zip) |
-| Windows · Intel 或 AMD | [Windows x64](https://github.com/bushushu2333/LebotBench/releases/download/v0.2.0/LebotBench-Windows-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v0.2.0/LebotBench-Windows-x64.zip) |
-| Linux · Intel 或 AMD | [Linux x64](https://github.com/bushushu2333/LebotBench/releases/download/v0.2.0/LebotBench-Linux-x64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v0.2.0/LebotBench-Linux-x64.tar.gz) |
-| Linux · ARM 设备，如 DGX Spark | [Linux ARM64](https://github.com/bushushu2333/LebotBench/releases/download/v0.2.0/LebotBench-Linux-arm64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v0.2.0/LebotBench-Linux-arm64.tar.gz) |
+| Mac · Apple 芯片 | [M 系列](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-macOS-arm64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-macOS-arm64.zip) |
+| Mac · Intel | [Intel 版](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-macOS-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-macOS-x64.zip) |
+| Windows · Intel 或 AMD | [Windows x64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-Windows-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-Windows-x64.zip) |
+| Linux · Intel 或 AMD | [Linux x64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-Linux-x64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-Linux-x64.tar.gz) |
+| Linux · ARM 设备，如 DGX Spark | [Linux ARM64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-Linux-arm64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-Linux-arm64.tar.gz) |
 
 - **Mac** 在苹果菜单里打开“关于本机”。看到 M 系列芯片就选第一项，看到 Intel 就选第二项。首次打开时可能会遇到开发者验证提示，目前版本尚未通过 Apple 公证。
 - **Windows** 解压整个 ZIP 后，打开文件夹，双击带橙色图标的 `LebotBench.exe`。请保留旁边的 `resources` 文件夹。此版本没有商业代码签名，系统可能显示安全提示。
 - **Linux** 解压到允许执行程序的本地目录，双击文件夹里的 `LebotBench`。图形桌面需支持运行可执行文件，部分文件管理器会要求确认执行权限。
-- 准备好能正常打开网页的桌面电脑。请先保存工作，接好电源，等后台程序空闲，再开始测试。运行中会有进度提示。程序优先使用已安装的 Chrome、Edge 或 Chromium。若默认浏览器弹出一页测试表格，请保持页面打开，等待它自动完成。
 
-**报告在哪里？** 打开用户主目录里的 `LebotBench → Reports`，找到最新的日期时间文件夹，双击 `LebotBench.html` 就能再次查看。报告和原始记录不自动上传。请在分享前检查设备信息。
+[校验下载文件](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/SHA256SUMS.txt)　·　[官网校验文件](https://ailebot.cn/lebotbench/downloads/v2.0.0/SHA256SUMS.txt)
 
-## 分数怎么看？
+## 第一次用，先看这三项
 
-我们暂时把一台 Mac mini M4 的表现记为 **100 万分**。120 万分代表在这套任务里综合速度约高 20%。如果你关心的是每天要等多久，优先看报告中对应的任务用时。
+| 你想知道什么 | 怎么选 | 看什么 |
+| --- | --- | --- |
+| 换电脑能快多少 | 双击后等待短测自动开始 | 改代码、构建网页、游戏逻辑、恢复文件的用时，单路和四路速度 |
+| 同时开很多工作会不会变慢 | 选长测，在持续运行 15 分钟后看报告 | 前后速度、内存和换页、磁盘余量。系统未提供的温度会标明未测 |
+| 常用的 AI 能不能把事做对 | 选择「测我的 AI」把题目复制给工具，或选择「自动测试」 | 合格率、耗时、每小时能完成多少份合格任务和能核实的费用 |
 
-| 电脑 | 综合分 | 修好一处代码问题 | 32 组小任务一起跑 |
-| --- | ---: | ---: | ---: |
-| DGX Spark | 124.32 万 | 330 毫秒 | 每秒 8,543 个 |
-| Mac mini M4 | 100.00 万 | 296 毫秒 | 每秒 2,698 个 |
-| HP ProDesk | 37.16 万 | 841 毫秒 | 每秒 1,149 个 |
-| 锐龙 7 5700G 主机 | 31.31 万 | 955 毫秒 | 每秒 1,564 个 |
+默认跑分全程离线，报告保存在用户主目录的 **LebotBench/Reports**。双击 **LebotBench.html** 能重新打开。选两份 **result.json** 可在[官网本地对照](https://ailebot.cn/lebotbench/#compare)，文件留在浏览器里。图形体验可在报告里单独测，游戏逻辑分不包含显卡帧率。
 
-这些是四台实机的测量结果。参考 Mac 测试前还有约 33% 的处理器占用，两次分数相差约 12.5%。因此，当前 100 万分是临时参考。比较具体电脑时，请尽量使用相同的 Python 版本、相近的浏览器版本和电源设置，重复几次再判断。榜单使用 CPython 3.12.10。
+Mac 和 Windows 的自动模式可选兼容接口、Codex CLI 或 Claude Code。Linux 图形菜单依赖 Zenity，自动模式使用[命令行](AGENTS-BENCH.md)。真实模型调用可能收费，需要先确认。服务的首字等待包含网络、排队和模型处理，报告不会把它全算在网络上。
 
-程序使用准备好的任务和临时文件，在本机浏览器中操作模拟表格。它不调用大模型，分数不能代表模型的回答质量、生成文字的速度，也不能推算能开多少个真实 AI 助手。
+## 怎样比才公平
 
+- **选电脑**时，让所有电脑在本地做一样的事。单路速度占 40%，四路占 35%，持续运行占 25%。Mac mini M4 的三次短测暂作 100 万分参考，校准前 CPU 占用约 16% 至 23%。长测暂时只报实际速度。旧版分数单独存档。
+- **选 AI** 时，用一样的题目、验收、并发、时限和预算。要比较模型就固定工具，要比较工具就固定模型。两样一起换时，结论只适用于整套搭配。手动答题和自动计时分开。
+- **看适用范围**时，请记住首批 24 道公开题只验收编程、网页和游戏的规则修改。它们不能预测交付一整个项目的能力。测试电脑、测试 AI 和本机模型专项各自保留原始指标。
 
-## 了解项目
+## 进一步了解
 
-- [每种任务怎么测，分数怎么算](METHOD.md)
-- [查看源码运行和打包步骤](packaging/README.md)
-- [反馈问题](https://github.com/bushushu2333/LebotBench/issues) · [MIT 许可](LICENSE)
+[计分方法](METHOD.md) · [本机工作回放](REPLAY.md) · [环境和显卡](HEALTH.md) · [测 AI](AGENTS-BENCH.md) · [题目](CHALLENGES.md) · [接入工具](ADAPTERS.md) · [本机模型](LOCALMODEL.md)
 
-桌面包附带的运行环境遵循各自的开源许可，相关声明在包内的 notices 文件夹中。图形界面在桌面系统上使用，Linux 服务器也可以通过命令行保存报告。
+[源码与打包](packaging/README.md) · [反馈问题](https://github.com/bushushu2333/LebotBench/issues) · [MIT 许可](LICENSE)。内置运行环境的许可见发行包中的 notices。

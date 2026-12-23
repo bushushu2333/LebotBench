@@ -1,5 +1,5 @@
 #!/bin/sh
-# Use an installed CPython only. main.py checks for a supported browser.
+# Use an installed CPython only.
 here=$(CDPATH= cd -P "$(dirname "$0")" && pwd) || exit 1
 PATH="$PATH:$HOME/.local/bin:/usr/local/bin:/opt/homebrew/bin:/opt/homebrew/opt/python@3.12/bin:/usr/local/opt/python@3.12/bin:/Library/Frameworks/Python.framework/Versions/3.12/bin"
 export PATH

@@ -37,13 +37,7 @@ func (w optionalWriter) Write(p []byte) (int, error) {
 }
 
 func commandLine(args []string) bool {
-	for _, arg := range args {
-		switch arg {
-		case "--no-open", "--help", "-h":
-			return true
-		}
-	}
-	return false
+	return len(args) > 0
 }
 
 func run(args []string) int {

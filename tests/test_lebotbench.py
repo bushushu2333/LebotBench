@@ -16,7 +16,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 try:
-    import main
+    import legacy as main
     import scoring
 finally:
     sys.path.pop(0)
@@ -32,6 +32,14 @@ def sample():
     data.update(label="sample", started="2000-01-01T00:00:00Z", finished="2000-01-01T00:01:00Z")
     data["environment"].update(cpu="Example CPU", os="Example OS", version="1.0", arch="sample")
     return data
+
+
+class PowerInfo(unittest.TestCase):
+    def test_power_names(self):
+        from main import windows_power
+        self.assertEqual(windows_power('{381B4222-F694-41F0-9685-FF5BB260DF2E}'), '平衡')
+        self.assertEqual(windows_power(''), '未测')
+        self.assertEqual(windows_power('My custom scheme'), '其他')
 
 
 class ScoringTests(unittest.TestCase):
