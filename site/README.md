@@ -1,6 +1,6 @@
 # LebotBench 官网
 
-使用仓库根目录下的 `python3 site/build.py` 生成服务器使用的 `public/` 和可单独打开的 `LebotBench.html`。将官方发行包与校验文件放在 `public/downloads/v2.0.0/`。不需要服务端数据库。
+使用仓库根目录下的 `python3 site/build.py` 生成服务器使用的 `public/` 和可单独打开的 `LebotBench.html`。将官方发行包与校验文件放在 `public/downloads/v2.0.1/`。不需要服务端数据库。
 
 ## 实机记录
 

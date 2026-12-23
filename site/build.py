@@ -11,7 +11,7 @@ out = here.parent / 'public'
 out.mkdir(exist_ok=True)
 repo = 'https://github.com/bushushu2333/LebotBench'
 site = 'https://ailebot.cn/lebotbench/'
-version = 'v2.0.0'
+version = 'v2.0.1'
 downloads = 'downloads/' + version + '/'
 packages = (
     'LebotBench-macOS-arm64.zip',

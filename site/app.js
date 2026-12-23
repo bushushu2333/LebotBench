@@ -19,12 +19,12 @@ function hardware(k) {
  return `<svg class="hardware" viewBox="0 0 100 64" aria-hidden="true"><defs><linearGradient id="${id}a" x2="0.8" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}b" x2="1" y2=".2"><stop stop-color="${c}"/><stop offset=".15" stop-color="${d}"/><stop offset=".8" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><ellipse cx="50" cy="${tower?57:48}" rx="${tower?25:39}" ry="3.5" fill="#292522" opacity=".12"/>${tower?standing:flat}</svg>`;
 }
 const modes = {
- score:{title:'开发参考分',tab:'综合分',svg:'ranks',unit:'万分',fmt:m=>num(m.score/10000,2),value:m=>m.score,note:'展开电脑查看分项和当时的 CPU 占用。后台任务也会影响本次成绩。'},
- code:{title:'完成一份代码任务',tab:'单路编程',svg:'code',unit:'毫秒',fmt:m=>num(m.solo,1),value:m=>1/m.solo,note:'搜索订单代码，修复优惠规则，打包并运行检查。用时越短越快。'},
- multi:{title:'四路每秒合计',tab:'四路编程',svg:'layers',unit:'份/秒',fmt:m=>num(m.multi,1),value:m=>m.multi,note:'同时处理四份独立的代码任务，取每秒完成的总量。数值越高越快。'},
- game:{title:'游戏逻辑回放',tab:'游戏逻辑',svg:'pad',unit:'毫秒',fmt:m=>num(m.game,1),value:m=>1/m.game,note:'在相同关卡回放移动、收集和碰撞，核对游戏状态。图形帧率在本地报告中另测。'},
- web:{title:'生成并核对页面',tab:'网页构建',svg:'globe',unit:'毫秒',fmt:m=>num(m.web,1),value:m=>1/m.web,note:'筛选、排序商品，生成分页内容并核对按钮。这一项测本机构建用时。'},
- io:{title:'恢复文件和建索引',tab:'文件索引',svg:'folder',unit:'毫秒',fmt:m=>num(m.io,1),value:m=>1/m.io,note:'恢复变更的依赖文件，读取 128 个小文件并重建索引。用时还会受文件缓存影响。'}
+ score:{title:'开发参考分',tab:'综合分',svg:'ranks',unit:'万分',fmt:m=>num(m.score/10000,2),value:m=>m.score,note:'点开电脑名称，查看每项用时和测试时电脑有多忙。'},
+ code:{title:'改一份要多久',tab:'改一份代码',svg:'code',unit:'毫秒',fmt:m=>num(m.solo,1),value:m=>1/m.solo,note:'修好订单里的优惠计算，再检查价格算得对不对。用时越短越快。'},
+ multi:{title:'每秒共完成几份',tab:'同时改四份',svg:'layers',unit:'份/秒',fmt:m=>num(m.multi,1),value:m=>m.multi,note:'四份代码同时改、同时检查。看每秒一共完成多少份，越多越快。'},
+ game:{title:'模拟闯关用时',tab:'模拟闯关',svg:'pad',unit:'毫秒',fmt:m=>num(m.game,1),value:m=>1/m.game,note:'模拟角色跳跃、捡道具、碰到障碍，核对每关的结果。画面流畅度可在本地报告里单独测。'},
+ web:{title:'做网页用时',tab:'做网页',svg:'globe',unit:'毫秒',fmt:m=>num(m.web,1),value:m=>1/m.web,note:'把 1,200 件商品筛选、排序，做成多页列表，再检查每个按钮。用时越短越快。'},
+ io:{title:'整理文件用时',tab:'整理文件',svg:'folder',unit:'毫秒',fmt:m=>num(m.io,1),value:m=>1/m.io,note:'还原项目文件，把 128 个小文件里的内容整理成可搜索的目录。用时越短越快。'}
 };
 const archiveModes = {
  score:{...modes.score,tab:'综合表现',title:'旧版综合分',note:'旧版测量内容和权重与 2.0 不同。只可在这张历史表里比较。'},
@@ -39,7 +39,7 @@ function details(m) {
  if(archive)return `<div class="more-inner"><p>${m.note} 两次得分分别为 ${num(m.first/1e4,2)} 万和 ${num(m.repeat/1e4,2)} 万，相差 ${num(Math.abs(m.repeat/m.first-1)*100,1)}%。</p>
  <div class="minirows">${mini('修好一处代码问题',num(m.solo)+' 毫秒')}${mini('32 组一起跑',num(m.multi)+' 个 / 秒')}${mini('浏览器操作',num(m.web)+' 毫秒')}${mini('10 分钟按时完成',m.ontime===100?'100%':num(m.ontime,3)+'%')}</div></div>`;
  return `<div class="more-inner"><p>三次得分在 ${num(m.low/10000,2)} 万到 ${num(m.high/10000,2)} 万之间。本次开始前 CPU 占用 ${num(m.pre,1)}%。四类工作一起跑 15 秒，后 5 秒的速度相当于前 5 秒的 ${num(m.retention,1)}%。想判断长时间工作会不会变慢，请单独跑长测。</p>
- <div class="minirows">${mini('单路编程',num(m.solo,1)+' 毫秒')}${mini('四路编程合计',num(m.multi,1)+' 份 / 秒')}${mini('网页构建',num(m.web,1)+' 毫秒')}${mini('游戏逻辑回放',num(m.game,1)+' 毫秒')}${mini('文件索引',num(m.io,1)+' 毫秒')}</div></div>`;
+ <div class="minirows">${mini(modes.code.tab,num(m.solo,1)+' 毫秒')}${mini(modes.multi.tab,num(m.multi,1)+' 份 / 秒')}${mini(modes.web.tab,num(m.web,1)+' 毫秒')}${mini(modes.game.tab,num(m.game,1)+' 毫秒')}${mini(modes.io.tab,num(m.io,1)+' 毫秒')}</div></div>`;
 }
 function draw(k) {
  const m=(archive?archiveModes:modes)[k], sorted=D[archive?'legacy':'current'].machines.slice().sort((a,b)=>m.value(b)-m.value(a));
@@ -65,7 +65,7 @@ function edition(which) {
  document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.edition===which));
  $('modes').innerHTML=Object.entries(tab).map(([key,field])=>`<button type="button" data-mode="${key}" aria-pressed="false">${icon(field.svg)}${field.tab}</button>`).join('');
  $('rank-title').textContent=archive?'旧版实测存档':'电脑实测';
- $('board-intro').textContent=archive?'仅保留 0.2 时代的测法和数据，分数不能与 2.0 混用。':'四类工作，分别测单独做、一起做和连续做的速度。';
+ $('board-intro').textContent=archive?'仅保留 0.2 时代的测法和数据，分数不能与 2.0 混用。':'改代码、做网页、模拟闯关、整理文件。选一项，看看哪台电脑更快。';
  $('dateline').textContent=data.machines.length?`${data.date}　·　${data.machines.length} 台实测`:'2.0　·　本机短测';
  $('baseinfo').textContent=archive?data.note+' 每台测两次，共 14 轮。':referenceNote+(data.machines.length?' 每台另测三次，取总分居中的那次展示各项数据。展开可看波动范围，后台负载各不相同。':'');
  draw('score');
@@ -81,20 +81,20 @@ $('list').addEventListener('click',e=>{
 edition('current');
 
 const comparisons={
- computer:{label:'哪台电脑把同一份活做得更快？',status:'本机短测',variable:'电脑和系统',control:'项目、操作顺序、工具版本和检查标准',
-   text:'程序把搜索、修改、构建和验证等步骤固定下来，在每台电脑上离线回放。这样就能避开模型思考和网络等待的影响。',action:'查看电脑实测',href:'#rank'},
- model:{label:'换了模型，能多做对几道题？',status:'尚未发布模型排名',variable:'模型服务',control:'同一电脑、同版工具、同一题库、时限与权限',
+ computer:{label:'同样的活，哪台电脑做得快？',status:'本机短测',variable:'电脑和系统',control:'项目、操作顺序、工具版本和检查标准',
+   text:'让每台电脑用同样的步骤改代码、做网页、模拟闯关、整理文件。全程离线，省去了等网络和模型回复的时间。',action:'查看电脑实测',href:'#rank'},
+ model:{label:'给同一组题，哪个模型答对的更多？',status:'尚未发布模型排名',variable:'模型服务',control:'同一电脑、同版工具、同一题库、时限与权限',
    text:'让同一款工具分别调用两个模型，比较限时合格率和用时。若账号额度、推理档位或服务线路无法对齐，就按两套组合来比较。',action:'查看模型接入方法',href:'@@GITHUB@@/blob/@@VERSION@@/AGENTS-BENCH.md'},
- harness:{label:'同一个模型，交给哪款工具更合适？',status:'尚未发布工具排名',variable:'智能体工具与执行策略',control:'同一电脑、模型版本、题库、时限、线路、配额和工具权限',
-   text:'智能体工具（Harness）负责拆分任务、管理上下文和调用工具。两款工具要用同一个模型，能用的资源也要一样。若工具只能用自家模型，结果归入整套组合。',action:'查看工具接入方法',href:'@@GITHUB@@/blob/@@VERSION@@/AGENTS-BENCH.md'},
- system:{label:'平时用的整套配置，能交付多少？',status:'尚未发布组合排名',variable:'电脑、模型、工具、线路和套餐',control:'题库、验收、时限、并发档位和预算规则',
-   text:'自动测试最多做 24 道公开规则题，每题独立做三次。结果同时看合格率、等待和每小时折算产出。可核算的成本另列，未知账单不能按免费计算。',action:'比较两份本地报告',href:'#compare'}
+ harness:{label:'同一个模型，配哪个工具做得又快又准？',status:'尚未发布工具排名',variable:'AI 编程工具',control:'同一电脑、模型版本、题库、时限、线路、配额和工具权限',
+   text:'让两款编程工具用同一个模型做同一组题，比做对了多少、花了多久。工具只能用自家模型时，请选「整套一起换」。',action:'查看工具接入方法',href:'@@GITHUB@@/blob/@@VERSION@@/AGENTS-BENCH.md'},
+ system:{label:'同样的时间，哪套搭配能完成更多任务？',status:'尚未发布组合排名',variable:'电脑、模型、工具、线路和套餐',control:'题目、评分标准、时限、同时处理的题数和预算',
+   text:'电脑、模型和工具都能换。用相同的时间和预算做同一组题，先看做对几题，再看花了多久、花了多少钱。',action:'比较两份本地报告',href:'#compare'}
 };
 function perspective(key) {
  const f=comparisons[key];
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===key));
  $('fair-detail').innerHTML=`<div><span class="fair-status">${f.status}</span><h3>${f.label}</h3><p>${f.text}</p><a class="textlink" href="${f.href}" ${f.href.startsWith('#')?'':'target="_blank" rel="noopener noreferrer"'}>${f.action}${icon(f.href.startsWith('#')?'arrow':'external')}</a></div>
- <div class="fair-key"><div>${icon('switch')}<div><small>允许变化</small><strong>${f.variable}</strong></div></div><div>${icon('check')}<div><small>保持一致</small><strong>${f.control}</strong></div></div></div>`;
+ <div class="fair-key"><div>${icon('switch')}<div><small>换什么</small><strong>${f.variable}</strong></div></div><div>${icon('check')}<div><small>哪些保持不变</small><strong>${f.control}</strong></div></div></div>`;
 }
 $('perspectives').addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)perspective(b.dataset.view)});
 perspective('computer');
@@ -171,7 +171,7 @@ function how() {
  show(`<h2 id="paneltitle">2.0 开发分怎么算？</h2>
  <p>${referenceNote} 每一项都取三次测量的中位数。参考机重新跑分时，成绩也会随负载变化。</p>
  <dl><div><dt>单独做一份工作</dt><dd>40%</dd></div><div><dt>四份同类工作一起做</dt><dd>35%</dd></div><div><dt>四类工作连续运行</dt><dd>25%</dd></div></dl>
- <p>短测先热身，再测三轮。修代码、构建网页、回放游戏逻辑、恢复依赖并建索引，各自取单路和四路用时的中位数。接着连续运行 15 秒，取最后 5 秒的处理速度参与计分。</p>
+ <p>改代码、做网页、模拟闯关、整理文件，每项都测单独做一份和四份一起做的速度。热身后测三轮，取中间成绩。再让四项工作一起跑 15 秒，按最后 5 秒的速度计分。</p>
  <p>每种速度先和参考机相比，四类工作取几何平均，再按上面的比例计算加权几何平均。120 万表示这组固定工作的综合速度比参考值快约 20%。</p>
  <p class="tiny">本机分数只反映当时的电脑表现。模型答题质量、显卡实时渲染和网络延迟都另看。</p>
  <a class="outline" href="@@GITHUB@@/blob/@@VERSION@@/METHOD.md" target="_blank" rel="noopener noreferrer">完整评测方法${icon('external')}</a>`);

@@ -11,8 +11,7 @@ from pathlib import Path
 
 from replay_work import Project, SCENES, job, require
 
-LABELS = {'code': '修代码与回归测试', 'web': '构建网页与核对分页',
-          'game': '游戏逻辑与输入回放', 'io': '恢复依赖与工作区索引'}
+LABELS = {'code': '改代码', 'web': '做网页', 'game': '模拟闯关', 'io': '整理文件'}
 # rounds, duration, first measurement window, final window [start, stop)
 MODES = {'smoke': (1, 2, (0, 1), (1, 2)),
          'quick': (3, 15, (0, 5), (10, 15)),
@@ -197,7 +196,7 @@ def run(mode='quick', progress=None, cancel=None):
 
             def report(elapsed, total):
                 left = total - elapsed
-                emit(part + (1 - part) * elapsed / total, f'四项持续运行 · 还需约 {left//60}:{left%60:02d}')
+                emit(part + (1 - part) * elapsed / total, f'四项一起做 · 还需约 {left//60}:{left%60:02d}')
 
             raw['bins'] = pool.sustain(seconds, report)
             pool.check()

@@ -200,7 +200,7 @@ def parser():
 
 
 def check(doc, reference=None):
-    if doc.get('app_version') != APP_VERSION:
+    if doc.get('app_version') not in ('2.0.0', APP_VERSION):
         raise ValueError('发行版本不符')
     if doc.get('kind') == 'hardware':
         s = summarize(doc['replay'], reference)

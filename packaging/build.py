@@ -13,7 +13,7 @@ import zipfile
 
 PACK = Path(__file__).resolve().parent
 ROOT = PACK.parent
-VERS = '2.0.0'
+VERS = '2.0.1'
 LOCK = json.loads((PACK/'runtime-lock.json').read_bytes())
 PBS = {'url':'https://codeload.github.com/astral-sh/python-build-standalone/tar.gz/refs/tags/20250529',
        'sha256':'62b10d6851664cb7cec1b70440845cf37b2fad9a06a0453989e3ba289dba0fc6'}
@@ -89,7 +89,7 @@ def make_mac(tmp, bundle, res, arch):
     spec=dict(CFBundleIdentifier='cn.ailebot.LebotBench',CFBundleName='LebotBench',
                CFBundleDisplayName='LebotBench',CFBundleExecutable='LebotBench',
                CFBundlePackageType='APPL',CFBundleIconFile='LebotBench.icns',
-               CFBundleShortVersionString=VERS,CFBundleVersion='20000',
+               CFBundleShortVersionString=VERS,CFBundleVersion='20001',
                LSMinimumSystemVersion='11.0',NSHighResolutionCapable=True,
                NSHumanReadableCopyright='LebotBench contributors')
     (res.parent/'Info.plist').write_bytes(plistlib.dumps(spec))

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcfaf6">
-<meta name="description" content="用 LebotBench 2.0 测电脑改代码、构建网页、运行游戏逻辑的速度，还能验收常用 AI 工具的回答。开源，支持 Mac、Windows 和 Linux。">
+<meta name="description" content="用 LebotBench 2.0 测电脑改代码、做网页、模拟闯关、整理文件的速度，还能验收常用 AI 工具的回答。开源，支持 Mac、Windows 和 Linux。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; script-src 'sha256-@@SCRIPT_HASH@@'; worker-src 'none'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>LebotBench 2.0 · 你的电脑做 AI 开发有多快？</title>
 <link rel="icon" href="@@ICON@@">
@@ -58,7 +58,7 @@
 <div class="wrap">
 <section id="rank" aria-labelledby="rank-title">
 <div class="titlebar">
-<div><h2 id="rank-title">电脑实测</h2><p id="board-intro">四类工作，分别测单独做、一起做和连续做的速度。</p></div>
+<div><h2 id="rank-title">电脑实测</h2><p id="board-intro">改代码、做网页、模拟闯关、整理文件。选一项，看看哪台电脑更快。</p></div>
 <div class="seg" role="group" aria-label="选择测试版本">
 <button type="button" data-edition="current" aria-pressed="true">2.0 短测</button>
 <button type="button" data-edition="legacy" aria-pressed="false">旧版存档</button>
@@ -98,13 +98,13 @@
 </section>
 
 <section id="fair" aria-labelledby="fair-title">
-<div class="titlebar"><div><h2 id="fair-title">模型和工具都不同，怎么比？</h2><p>先选你想比较的对象，再看哪些条件需要保持一致。</p></div></div>
+<div class="titlebar"><div><h2 id="fair-title">换了电脑、模型或工具，怎么公平比较？</h2><p>选一个你想换的部分，看看测试时还有哪些条件要保持一样。</p></div></div>
 <div class="board">
 <div class="tabs" id="perspectives" role="group" aria-label="想比较的对象">
-<button type="button" aria-pressed="true" data-view="computer">电脑</button>
-<button type="button" aria-pressed="false" data-view="model">模型</button>
-<button type="button" aria-pressed="false" data-view="harness">工具</button>
-<button type="button" aria-pressed="false" data-view="system">整套组合</button>
+<button type="button" aria-pressed="true" data-view="computer">换电脑</button>
+<button type="button" aria-pressed="false" data-view="model">换模型</button>
+<button type="button" aria-pressed="false" data-view="harness">换工具</button>
+<button type="button" aria-pressed="false" data-view="system">整套一起换</button>
 </div>
 <div id="fair-detail" class="fair-detail" aria-live="polite"></div>
 </div>
@@ -134,7 +134,7 @@
 <details><summary>为什么同一台电脑每次分数会变？</summary><p>下载文件、同步网盘或开视频会议都会占用电脑资源。此时的分数反映电脑在当前负载下的表现。想准确比较两台电脑，请先退出其他软件，等电脑空闲后再单独测试几次。用同一版程序、相同模式和电源设置，结果更容易比较。</p></details>
 <details><summary>Mac、Windows 和 Linux 怎么选版本？</summary><p>Mac 请在苹果菜单的“关于本机”里看芯片型号，M 系列选 Apple 芯片版。Windows 目前提供 Intel 或 AMD 的 64 位版。Mac 版尚未通过 Apple 公证，Windows 版未签名，首次启动可能出现系统提示。Linux 的 Intel 或 AMD 电脑选 x64，DGX Spark 等 ARM 设备选 ARM64。图形桌面中需确保解压目录允许执行。</p></details>
 <details><summary>报告在哪里？能看到显卡和内存吗？</summary><p>测完会自动打开本地报告。以后可以在用户主目录的 <code>LebotBench/Reports</code> 中找到 <code>LebotBench.html</code> 和 <code>result.json</code>。报告里能看内存余量、剩余存储、CPU 占用等，系统没有提供的温度或显卡信息会标成未测。要看图形效果，可单独运行报告里的 3D 场景。</p></details>
-<details><summary>四路一起跑，代表能开四个 AI 助手吗？</summary><p>四路测的是电脑同时处理四份本机工作的速度。真实 AI 还受模型、网络、工具和账号配额影响。自动测试可以在相同的题目和时限下，分别记录 1、2、4、8 路的任务合格率与产出。<a href="@@GITHUB@@/blob/@@VERSION@@/AGENTS-BENCH.md" rel="noopener noreferrer" target="_blank">了解自动测试</a></p></details>
+<details><summary>「同时改四份」就是开四个 AI 助手吗？</summary><p>这项只测电脑同时修改和检查四份代码的速度。真实 AI 还受模型、网络、工具和账号配额影响。自动测试可以在相同的题目和时限下，分别试试一次做 1、2、4、8 道题，看哪种方式能做对更多题。<a href="@@GITHUB@@/blob/@@VERSION@@/AGENTS-BENCH.md" rel="noopener noreferrer" target="_blank">了解自动测试</a></p></details>
 <details><summary>怎样看网络会不会拖慢 AI？</summary><p>使用兼容接口自动测试，打开报告看连接耗时、等到首字的时间，以及有没有遇到限流。首字等待也包含服务排队和模型处理。想单独比较线路，保持模型、工具和账号不变，轮流用两条线路测同一组题。外部工具不提供的数据会留空。</p></details>
 <details><summary>会自动调用付费模型或上传数据吗？</summary><p>本机开发测试只使用临时生成的项目，无需模型账号。自动测试会把公开题目发给你指定的模型或工具，需要先确认调用次数。一次启动外部工具可能多次调用模型，服务商可能收费。报告默认保存在本机，分享前请检查设备和模型信息。</p></details>
 <details><summary>能测本机模型的速度吗？</summary><p>可以在「自动测试」中选择<a href="@@GITHUB@@/blob/@@VERSION@@/LOCALMODEL.md" rel="noopener noreferrer" target="_blank">本机模型专项</a>。它用长短两种输入检查首字等待、输出速度和多路表现。开始前请确认指定服务确实在本机运行，未转发到收费或云端服务。</p></details>

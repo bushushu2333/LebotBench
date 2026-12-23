@@ -134,7 +134,7 @@ class Desktop:
         self.button('测我的 AI　·　复制题目到任意工具', lambda: self.launch('manual'))
         self.button('自动测试　·　接入模型或智能体工具', self.configure_agent)
         self.label(
-            '本机短测包含四项离线工作，结束后自动打开报告。\n不会调用在线模型，也不会上传成绩。',
+            '改代码、做网页、模拟闯关、整理文件。测完自动打开报告。\n不会调用在线模型，也不会上传成绩。',
             11,
             pad=14,
         )

@@ -3,7 +3,7 @@
 'use strict';
 const byId = id => document.getElementById(id);
 const result = byId('compare-result'), clear = byId('clear-results');
-const scenes = {code:'编程',web:'网页',game:'游戏',io:'文件'};
+const scenes = {code:'改代码',web:'做网页',game:'模拟闯关',io:'整理文件'};
 const fmt = (v,s='',d=1) => v == null ? '未记录' : v.toLocaleString('zh-CN',{maximumFractionDigits:d}) + s;
 const good = x => Number.isFinite(x) && x >= 0;
 const pos = x => good(x) && x > 0;
@@ -130,7 +130,7 @@ function agents(doc){
 }
 function parse(text){
  const doc=JSON.parse(text);
- check(doc && doc.app_version==='2.0.0','请使用 LebotBench 2.0.0 生成的 result.json。');
+ check(doc && ['2.0.0','2.0.1'].includes(doc.app_version),'请使用 LebotBench 2.0.0 或 2.0.1 生成的 result.json。');
  if(doc.kind==='hardware')return hardware(doc);
  if(doc.kind==='agents')return agents(doc);
  throw new ReportError('暂只支持本机跑分和 AI 自动测试，不支持手动答题或本地推理专项。');
@@ -173,16 +173,16 @@ function computers(a,b){
  if(conditions.length)table('运行环境',a.health,b.health,conditions);
  for(const [key,title] of Object.entries(scenes)){
    table(title,a.metrics[key],b.metrics[key],[
-     ['单份用时',v=>fmt(v.solo_ms,' 毫秒')],['四路合计',v=>fmt(v.four_tps,' 份/秒')],
-     ['持续测试后段',v=>fmt(v.sustained_tps,' 份/秒',2)],['后段 / 前段',v=>fmt(v.retention_pct,'%')]]);
+     ['做一份用时',v=>fmt(v.solo_ms,' 毫秒')],['四份一起做',v=>fmt(v.four_tps,' 份/秒')],
+     ['结束时的速度',v=>fmt(v.sustained_tps,' 份/秒',2)],['结束时 / 开始时',v=>fmt(v.retention_pct,'%')]]);
  }
- result.append(element('p','单份用时越短越好，每秒完成的份数越多越好。后段低于 100% 表示变慢，原因还要结合负载和温度判断。各系统统计可用内存的方法有差异，Mac 显示估计值。'));
+ result.append(element('p','做一份用时越短越好，每秒完成的份数越多越好。最后一行低于 100% 表示结束时变慢了，原因还要结合负载和温度判断。各系统统计可用内存的方法有差异，Mac 显示估计值。'));
 }
 function combinations(a,b){
  const group=['suite','schedule','scale','timeout','max_usd','track','questions','repeats'];
  check(group.every(key=>a.m[key]===b.m[key]),'题目、轮数、单题时限或预算不同。请统一这些条件后重测。');
  const common=[1,2,4,8].filter(k=>a.levels.has(k)&&b.levels.has(k));
- check(common.length,'没有相同的并发档位。请两组都选单路或相同的多路档位。');
+ check(common.length,'两次测试同时做的题数不同。请都选逐题做，或都选同时做相同数量的题。');
  check(common.every(k=>a.levels.get(k).ids===b.levels.get(k).ids),'两份报告的发题顺序不一致，无法按同一组比较。');
  const budget=a.m.max_usd===null?'':' 单题预算 '+fmt(a.m.max_usd,' 美元',6)+'。';
  note(a.description+' · 每题限时 '+a.m.timeout+' 秒。'+budget+'只列出双方都测过的并发档位。',true);

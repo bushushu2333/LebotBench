@@ -12,33 +12,33 @@
 
 | 电脑 | 从 GitHub 下载 | 直接从官网下载 |
 | --- | --- | --- |
-| Mac · Apple 芯片 | [M 系列](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-macOS-arm64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-macOS-arm64.zip) |
-| Mac · Intel | [Intel 版](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-macOS-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-macOS-x64.zip) |
-| Windows · Intel 或 AMD | [Windows x64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-Windows-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-Windows-x64.zip) |
-| Linux · Intel 或 AMD | [Linux x64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-Linux-x64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-Linux-x64.tar.gz) |
-| Linux · ARM 设备，如 DGX Spark | [Linux ARM64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/LebotBench-Linux-arm64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.0/LebotBench-Linux-arm64.tar.gz) |
+| Mac · Apple 芯片 | [M 系列](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.1/LebotBench-macOS-arm64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.1/LebotBench-macOS-arm64.zip) |
+| Mac · Intel | [Intel 版](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.1/LebotBench-macOS-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.1/LebotBench-macOS-x64.zip) |
+| Windows · Intel 或 AMD | [Windows x64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.1/LebotBench-Windows-x64.zip) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.1/LebotBench-Windows-x64.zip) |
+| Linux · Intel 或 AMD | [Linux x64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.1/LebotBench-Linux-x64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.1/LebotBench-Linux-x64.tar.gz) |
+| Linux · ARM 设备，如 DGX Spark | [Linux ARM64](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.1/LebotBench-Linux-arm64.tar.gz) | [直接下载](https://ailebot.cn/lebotbench/downloads/v2.0.1/LebotBench-Linux-arm64.tar.gz) |
 
 - **Mac** 在苹果菜单里打开“关于本机”。看到 M 系列芯片就选第一项，看到 Intel 就选第二项。首次打开时可能会遇到开发者验证提示，目前版本尚未通过 Apple 公证。
 - **Windows** 解压整个 ZIP 后，打开文件夹，双击带橙色图标的 `LebotBench.exe`。请保留旁边的 `resources` 文件夹。此版本没有商业代码签名，系统可能显示安全提示。
 - **Linux** 解压到允许执行程序的本地目录，双击文件夹里的 `LebotBench`。图形桌面需支持运行可执行文件，部分文件管理器会要求确认执行权限。
 
-[校验下载文件](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.0/SHA256SUMS.txt)　·　[官网校验文件](https://ailebot.cn/lebotbench/downloads/v2.0.0/SHA256SUMS.txt)
+[校验下载文件](https://github.com/bushushu2333/LebotBench/releases/download/v2.0.1/SHA256SUMS.txt)　·　[官网校验文件](https://ailebot.cn/lebotbench/downloads/v2.0.1/SHA256SUMS.txt)
 
 ## 第一次用，先看这三项
 
 | 你想知道什么 | 怎么选 | 看什么 |
 | --- | --- | --- |
-| 换电脑能快多少 | 双击后等待短测自动开始 | 改代码、构建网页、游戏逻辑、恢复文件的用时，单路和四路速度 |
+| 换电脑能快多少 | 双击后等待短测自动开始 | 改代码、做网页、模拟闯关、整理文件。看看单独做一份要多久、同时做四份有多快 |
 | 同时开很多工作会不会变慢 | 选长测，在持续运行 15 分钟后看报告 | 前后速度、内存和换页、磁盘余量。系统未提供的温度会标明未测 |
 | 常用的 AI 能不能把事做对 | 选择「测我的 AI」把题目复制给工具，或选择「自动测试」 | 合格率、耗时、每小时能完成多少份合格任务和能核实的费用 |
 
-默认跑分全程离线，报告保存在用户主目录的 **LebotBench/Reports**。双击 **LebotBench.html** 能重新打开。选两份 **result.json** 可在[官网本地对照](https://ailebot.cn/lebotbench/#compare)，文件留在浏览器里。图形体验可在报告里单独测，游戏逻辑分不包含显卡帧率。
+默认跑分全程离线，报告保存在用户主目录的 **LebotBench/Reports**。双击 **LebotBench.html** 能重新打开。选两份 **result.json** 可在[官网本地对照](https://ailebot.cn/lebotbench/#compare)，文件留在浏览器里。图形体验可在报告里单独测，模拟闯关只检查角色动作和碰撞结果。
 
 Mac 和 Windows 的自动模式可选兼容接口、Codex CLI 或 Claude Code。Linux 图形菜单依赖 Zenity，自动模式使用[命令行](AGENTS-BENCH.md)。真实模型调用可能收费，需要先确认。服务的首字等待包含网络、排队和模型处理，报告不会把它全算在网络上。
 
 ## 怎样比才公平
 
-- **选电脑**时，让所有电脑在本地做一样的事。单路速度占 40%，四路占 35%，持续运行占 25%。Mac mini M4 的三次短测暂作 100 万分参考，校准前 CPU 占用约 16% 至 23%。长测暂时只报实际速度。旧版分数单独存档。
+- **选电脑**时，让所有电脑在本地做一样的事。单独做占 40%，四份一起做占 35%，连续做占 25%。Mac mini M4 的三次短测暂作 100 万分参考，校准前 CPU 占用约 16% 至 23%。长测暂时只报实际速度。旧版分数单独存档。
 - **选 AI** 时，用一样的题目、验收、并发、时限和预算。要比较模型就固定工具，要比较工具就固定模型。两样一起换时，结论只适用于整套搭配。手动答题和自动计时分开。
 - **看适用范围**时，请记住首批 24 道公开题只验收编程、网页和游戏的规则修改。它们不能预测交付一整个项目的能力。测试电脑、测试 AI 和本机模型专项各自保留原始指标。
 

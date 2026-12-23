@@ -5,7 +5,7 @@ from statistics import geometric_mean
 import health
 import replay
 
-VERSION = '2.0.0'
+VERSION = '2.0.1'
 
 THEME = """
 :root{color-scheme:light;--ink:#211f1d;--soft:#655f56;--paper:#f8f7f3;--accent:#fa5619;--deep:#be3c09;--line:#e8e5dd}
@@ -58,7 +58,7 @@ def page(title, stamp, body):
 <title>{escape(title)} · LebotBench 2.0</title><style>{THEME}</style></head>
 <body><main><div class="top">{BRAND}<span>{escape(title)}　·　{escape(stamp)}</span></div>{body}
 <footer><span>LebotBench {VERSION}　·　报告保存在本机，未自动上传</span>
-<span><a href="result.json" download>保存原始记录</a>　 <a href="https://github.com/bushushu2333/LebotBench/blob/v2.0.0/METHOD.md" rel="noreferrer">测试方法 ↗</a></span></footer></main></body></html>"""
+<span><a href="result.json" download>保存原始记录</a>　 <a href="https://github.com/bushushu2333/LebotBench/blob/v{VERSION}/METHOD.md" rel="noreferrer">测试方法 ↗</a></span></footer></main></body></html>"""
 
 
 def fmt(n, d=1, suffix=''):
@@ -97,7 +97,7 @@ def hardware(doc):
     if s['score'] is not None:
         ratios = s['ratios']
         axis = 1.15 * max(1, *ratios)
-        for name, num in zip(['单路速度 · 40%', '四路吞吐 · 35%', '持续运行 · 25%'], ratios):
+        for name, num in zip(['单独做 · 40%', '同时做 · 35%', '连续做 · 25%'], ratios):
             bars += f'<div class="chartline"><span>{name}</span><span class="gauge" style="--ref:{100/axis:.2f}%"><i style="width:{100*num/axis:.2f}%"></i></span><b>{num:.2f} ×</b></div>'
         bars += '<small>竖线为参考机速度。1.20 × 表示快 20%。</small>'
     else:
@@ -105,14 +105,14 @@ def hardware(doc):
     text = f"""<section class="panel lead"><div><span class="kicker">{label}　·　{len(r['rounds'])} 轮　·　{r['duration_s']} 秒持续测试</span>
     <h1>{'本机开发参考分' if s['score'] is not None else '四项工作均已验证'}</h1>
     <b class="hero-number">{score}</b><p class="sub">{device(doc['environment'])}</p></div><div>{bars}</div></section>
-    <section class="panel"><div class="split"><h2>做哪类工作更快？</h2><span class="pill">后段速度保留 {retention:.1f}%</span></div>
-    <p>单路看完成一份工作的用时。四路看同时跑四份同类工作时，每秒一共完成多少份。</p>"""
+    <section class="panel"><div class="split"><h2>四项工作各要多久？</h2><span class="pill">结束时的速度是开始时的 {retention:.1f}%</span></div>
+    <p>单独做一份，看花了多少时间，越短越好。同时做四份，看每秒一共完成多少份，越多越好。</p>"""
     rows = []
     for key, d in r['metrics'].items():
         rows.append(
             (
                 replay.LABELS[key],
-                fmt(d['solo_ms'], 2, ' ms'),
+                fmt(d['solo_ms'], 2, ' 毫秒'),
                 fmt(d['four_tps'], 2, ' 份/秒'),
                 fmt(d['early_tps'], 2),
                 fmt(d['sustained_tps'], 2),
@@ -120,12 +120,17 @@ def hardware(doc):
             )
         )
     text += table(
-        ['固定工作', '单路用时', '四路合计', '持续前段 · 份/秒', '持续后段 · 份/秒', '后段 / 前段'], rows
+        ['测试项目', '做一份用时', '四份一起做', '开始时 · 份/秒', '结束时 · 份/秒', '结束时 / 开始时'], rows
     )
     windows = '前后各 5 秒' if quick else '第 2 至 6 分钟与第 11 至 15 分钟'
-    text += f"""<p class="mini">持续阶段四个工位各做一类工作，对比{windows}。波动也会受后台任务和缓存影响。</p>
+    text += f"""<p class="mini">连续做时，电脑同时处理四类工作，对比{windows}的平均速度。最后一列低于 100% 表示速度有所下降。</p>
     <p class="note">{escape(s['note'])}</p>
-    <details style="margin-top:16px"><summary>每轮单路用时 · 毫秒</summary>"""
+    <details style="margin-top:16px"><summary>这四项具体测什么？</summary>
+    <p><b>{replay.LABELS['code']}</b>　修好订单里的优惠计算，再检查价格算得对不对。</p>
+    <p><b>{replay.LABELS['web']}</b>　把商品筛选、排序，做成多页列表，再检查每个按钮。</p>
+    <p><b>{replay.LABELS['game']}</b>　模拟角色跳跃、捡道具、碰到障碍，核对每关的结果。画面流畅度可在下方单独测。</p>
+    <p><b>{replay.LABELS['io']}</b>　还原项目文件，把 128 个小文件里的内容整理成可搜索的目录。</p></details>
+    <details style="margin-top:16px"><summary>每轮单独做一份的用时 · 毫秒</summary>"""
     text += table(
         ['轮次'] + [replay.LABELS[k] for k in replay.SCENES],
         [
@@ -134,7 +139,7 @@ def hardware(doc):
         ],
     )
     text += '</details></section>' + health.render(doc['preflight'], doc['monitor'])
-    text += '<div class="panel"><h2>想知道自己的 AI 能做对多少？</h2><p>本次只做离线回放，没有调用模型。重新打开桌面程序，选择「测我的 AI」，可以把一道题发给常用的 AI，再把答案贴回本机验收。命令行可用 --studio。</p><p class="mini">游戏逻辑回放测的是状态更新。图形表现请单独试玩上面的场景。</p></div>'
+    text += '<div class="panel"><h2>想知道自己的 AI 能做对多少？</h2><p>这次只测了电脑，没有调用 AI 模型。重新打开桌面程序，选择「测我的 AI」，可以把一道题发给常用的 AI，再把答案贴回本机验收。命令行可用 --studio。</p></div>'
     return page(label, doc['finished'], text)
 
 
@@ -173,7 +178,7 @@ def ai(doc):
     if doc['background_k']:
         text += f"<p class='note'>已测档位中，后台批处理建议先试 {doc['background_k']} 路。尚未做整小时持续验证。</p>"
     else:
-        text += '<p class="note">当前数据不足或未达质量门槛，暂不推荐并发数。需要单路和至少一档多路的完整测试。</p>'
+        text += '<p class="note">当前数据不足或未达质量门槛，暂不推荐并发数。请在同一次完整测试中，选上逐题做和至少一种同时做多题的方式。</p>'
     text += '<p class="mini">交付分是限时合格百分比。计分产出把失败按整题时限计算，实际折算使用整批真实耗时。两者都不是整小时实测。费用缺失不按免费处理。</p></section>'
     if doc.get('interaction'):
         ui = doc['interaction']

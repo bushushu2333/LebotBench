@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 try:
+    import main
     import replay
     from replay_work import Project, CHECKS
 finally:
@@ -30,6 +31,17 @@ def record(mode='quick', solo=300, four=500, pace=8):
 
 
 class ReplayTests(unittest.TestCase):
+    def test_report_labels_keep_existing_scores_compatible(self):
+        self.assertEqual(replay.LABELS, dict(code='改代码', web='做网页', game='模拟闯关', io='整理文件'))
+        raw = record()
+        doc = dict(kind='hardware', replay=raw, summary=main.summarize(raw))
+        for version in ('2.0.0', main.APP_VERSION):
+            main.check(dict(doc, app_version=version))
+        with self.assertRaises(ValueError):
+            main.check(dict(doc, app_version='9.9.9'))
+        with self.assertRaises(ValueError):
+            main.check(dict(doc, app_version='2.0.0', summary=dict(doc['summary'], score=0)))
+
     def test_workflow_checks_and_restore(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
