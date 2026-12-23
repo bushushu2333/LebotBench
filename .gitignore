@@ -8,3 +8,6 @@ Thumbs.db
 .vscode/
 build/
 dist/
+
+/public/
+/LebotBench.html

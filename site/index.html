@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcfaf6">
+<meta name="description" content="用 LebotBench 2.0 测电脑改代码、构建网页、运行游戏逻辑的速度，还能验收常用 AI 工具的回答。开源，支持 Mac、Windows 和 Linux。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; script-src 'sha256-@@SCRIPT_HASH@@'; worker-src 'none'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LebotBench 2.0 · 你的电脑做 AI 开发有多快？</title>
+<link rel="icon" href="@@ICON@@">
+<style>@@STYLE@@</style>
+</head>
+<body id="home">
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="mark" viewBox="0 0 44 44"><rect x="1" y="1" width="42" height="42" rx="13" fill="#ff5a19"/><path d="M10 28.5A13 13 0 1 1 34 28.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="m20 23 10-6-6 10a3.1 3.1 0 1 1-4-4" fill="#fff"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 9h18m-14.5-2.5h.1m2.9 0h.1"/></symbol>
+<symbol id="ranks" viewBox="0 0 24 24"><path d="M4 20v-8m8 8V4m8 16V9" stroke-width="3.2"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="macos" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.4"/><path d="M2 13.5h20M12 17v4m-4 0h8"/></symbol>
+<symbol id="windows" viewBox="0 0 24 24"><path d="M2.5 5.4 10.4 4.3v7H2.5Zm9.7-1.3 9.3-1.4v8.6h-9.3zM2.5 13h7.9v7l-7.9-1.1zm9.7 0h9.3v8.5l-9.3-1.3z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="linux" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.7"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M4 8c.5-2 2-3 4-3h8c2 0 3.5 1 4 3l2 8c.8 4-2.3 5-4.5 2L15 15H9l-2.5 3C4.3 21 1.2 20 2 16zM6 10h4m-2-2v4m7-1h.1M18 9h.1"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm0-9h18"/></symbol>
+<symbol id="switch" viewBox="0 0 24 24"><path d="M4 7h16l-5-5M20 17H4l5 5"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Zm8 0v6h5M9 13h6m-6 4h4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+</defs></svg>
+<header><nav class="wrap"><a class="brand" href="#home"><svg aria-hidden="true"><use href="#mark"/></svg>LebotBench</a>
+<div class="links"><a href="#rank">电脑实测</a><a href="#choose">测我的 AI</a><a href="#fair">公平比较</a><a href="#compare">对比报告</a><a href="#qa">常见问题</a></div>
+<a class="outline download" href="@@GITHUB@@" target="_blank" rel="noopener noreferrer">GitHub 开源项目<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></nav></header>
+<main>
+<div class="intro"><section class="wrap hero" aria-labelledby="title">
+<div class="copy">
+<div class="eyebrow"><span class="edition">2.0</span> 开源智能体性能测试</div>
+<h1 id="title">用 AI 干活，<br>你的电脑<span class="orange">有多快<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14Q69-2 194 8Q155 7 138 12Q74 8 3 17Z" fill="#ff925c"/></svg></span><b>？</b></h1>
+<p class="subhead">测电脑做开发有多快，也测 AI 能做对多少题。<br>解压后双击运行，测完自动打开本地报告。</p>
+<div class="startline">
+<button class="primary" type="button" id="start" aria-haspopup="dialog" aria-controls="downloads"><svg class="ic" aria-hidden="true"><use href="#save"/></svg>直接下载</button>
+<a class="outline github-release" href="@@GITHUB@@/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 下载<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a>
+</div>
+<p class="run-tip"><strong>先退出其他软件，单独跑分更准确。</strong>后台任务会占用电脑资源，可能让分数偏低。</p>
+<p class="privacy"><svg class="ic"><use href="#shield"/></svg>本机跑分默认离线，成绩不会自动上传</p>
+</div>
+<div class="art" aria-hidden="true">
+<svg class="streaks" viewBox="0 0 640 420" fill="none"><g stroke-linecap="round" transform="rotate(-10 280 210)"><path d="M25 144H133M56 168H102M73 339H147M493 108H546M560 108H576M510 342H608" stroke="#ff7331" stroke-width="5"/><path d="M6 157H58M48 228H118M14 321H98M121 321H145M548 124H608M495 354H560" stroke="#ffc5a1" stroke-width="3"/></g><g fill="#ff6927"><path d="M110 57q4 19 18 21-15 4-18 21-3-17-18-21 16-2 18-21"/><path d="M572 252q3 14 13 15-11 3-13 15-3-12-13-15 11-1 13-15"/></g></svg>
+<img src="@@HERO@@" width="1536" height="1024" alt="" fetchpriority="high">
+</div>
+</section></div>
+<div class="wrap">
+<section id="rank" aria-labelledby="rank-title">
+<div class="titlebar">
+<div><h2 id="rank-title">电脑实测</h2><p id="board-intro">四类工作，分别测单独做、一起做和连续做的速度。</p></div>
+<div class="seg" role="group" aria-label="选择测试版本">
+<button type="button" data-edition="current" aria-pressed="true">2.0 短测</button>
+<button type="button" data-edition="legacy" aria-pressed="false">旧版存档</button>
+</div>
+</div>
+<div class="board">
+<div class="tabs" id="modes" role="group" aria-label="按使用场景查看成绩"></div>
+<div class="board-body">
+<div id="columns" class="columns"></div>
+<div id="list" aria-live="polite"></div>
+</div>
+<div class="board-foot"><span id="unitnote"></span><button class="textlink" data-open="rules">怎么看分数<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</div>
+<div class="board-notes"><span class="stamp" id="dateline"></span><p class="caption" id="baseinfo"></p></div>
+</section>
+
+<section id="choose" aria-labelledby="ai-title">
+<div class="titlebar"><div>
+<h2 id="ai-title">测一测你常用的 AI</h2>
+<p>从 24 道公开规则题里挑一道，看看 AI 能不能修好出错的逻辑。</p></div>
+<a class="textlink" href="@@GITHUB@@/blob/@@VERSION@@/CHALLENGES.md" target="_blank" rel="noopener noreferrer">查看题目清单<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a>
+</div>
+<div id="answers">
+<article class="choice"><div class="choicemark"><svg class="ic" aria-hidden="true"><use href="#code"/></svg></div>
+<h3>修复重复订单</h3><p>同一笔订单导入了两次。修好规则后，再次导入时，订单数和金额都不该重复计算。</p></article>
+<article class="choice"><div class="choicemark"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg></div>
+<h3>让搜索结果跟上输入</h3><p>在网页里先后搜了两次。即使第一次的结果回来得更晚，页面也应该保留最新一次搜索。</p></article>
+<article class="choice"><div class="choicemark"><svg class="ic" aria-hidden="true"><use href="#pad"/></svg></div>
+<h3>防止角色穿墙</h3><p>角色一步跑得太远，直接穿过了障碍物。试试让 AI 修好碰撞判断，再用不同速度回放检查。</p></article>
+</div>
+<div class="walkthrough">
+<div><strong>先试一道，再决定是否批量测</strong>
+<p>打开桌面版，倒计时结束前选「测我的 AI」。复制题目，在新的 AI 对话里提问，把回答贴回去就能看到检查结果。Linux 使用 <code>--studio</code>。</p>
+<p>Mac 和 Windows 也可以选「自动测试」，接入模型接口、Codex CLI 或 Claude Code。开始前请核对调用次数和费用。</p></div>
+<a class="outline" href="@@GITHUB@@/blob/@@VERSION@@/AGENTS-BENCH.md" rel="noopener noreferrer" target="_blank">自动测试指南<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a>
+</div>
+</section>
+
+<section id="fair" aria-labelledby="fair-title">
+<div class="titlebar"><div><h2 id="fair-title">模型和工具都不同，怎么比？</h2><p>先选你想比较的对象，再看哪些条件需要保持一致。</p></div></div>
+<div class="board">
+<div class="tabs" id="perspectives" role="group" aria-label="想比较的对象">
+<button type="button" aria-pressed="true" data-view="computer">电脑</button>
+<button type="button" aria-pressed="false" data-view="model">模型</button>
+<button type="button" aria-pressed="false" data-view="harness">工具</button>
+<button type="button" aria-pressed="false" data-view="system">整套组合</button>
+</div>
+<div id="fair-detail" class="fair-detail" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="compare" aria-labelledby="compare-title">
+<div class="titlebar"><div><h2 id="compare-title">把两份报告放在一起看</h2>
+<p>选两份 2.0 的 <code>result.json</code>。可以对比电脑跑分，也可以对比自动测试的两套 AI 组合。</p></div>
+<span class="micro"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>文件只在当前页面读取</span></div>
+<div class="board comparisons">
+<div class="duo">
+<label class="pickfile" for="file-one"><span class="filebadge" aria-hidden="true">A</span>
+<span><strong id="name-one">选择第一份报告</strong><small id="desc-one">本机或 AI 自动测试记录</small></span><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>
+<input type="file" id="file-one" accept=".json,application/json"></label>
+<label class="pickfile" for="file-two"><span class="filebadge" aria-hidden="true">B</span>
+<span><strong id="name-two">选择第二份报告</strong><small id="desc-two">与第一份使用相同测法</small></span><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>
+<input type="file" id="file-two" accept=".json,application/json"></label>
+</div>
+<div id="compare-result" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="board-foot"><span>在用户主目录打开 LebotBench → Reports，按测试时间找文件。记录不会上传或上榜。</span><button id="clear-results" type="button" class="textlink" hidden>清空记录</button></div>
+</div>
+</section>
+
+<section id="qa" aria-labelledby="qa-title"><h2 id="qa-title">常见问题</h2><div class="questions">
+<details><summary>怎么在自己的电脑上跑分？</summary><p>点<button type="button" class="inline-download" aria-haspopup="dialog" aria-controls="downloads">直接下载</button>，也可以从 <a href="@@GITHUB@@/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 下载</a>同名文件。完整解压后，保存工作，退出其他软件，接通电源。等电脑空闲后，双击 LebotBench。测试期间尽量不要操作电脑。</p></details>
+<details><summary>短测和长测怎么选？</summary><p>日常可以跑短测。先用 6 秒观察电脑有多忙，热身一次、测三轮，再连续跑 15 秒。想看电脑长时间工作会不会变慢，选「15 分钟长测」。Linux 可用 <code>--mode standard</code>。长测先观察 60 秒，热身后测七轮，再持续跑 15 分钟，当前默认看实际速度，不套用短测参考分。</p></details>
+<details><summary>为什么同一台电脑每次分数会变？</summary><p>下载文件、同步网盘或开视频会议都会占用电脑资源。此时的分数反映电脑在当前负载下的表现。想准确比较两台电脑，请先退出其他软件，等电脑空闲后再单独测试几次。用同一版程序、相同模式和电源设置，结果更容易比较。</p></details>
+<details><summary>Mac、Windows 和 Linux 怎么选版本？</summary><p>Mac 请在苹果菜单的“关于本机”里看芯片型号，M 系列选 Apple 芯片版。Windows 目前提供 Intel 或 AMD 的 64 位版。Mac 版尚未通过 Apple 公证，Windows 版未签名，首次启动可能出现系统提示。Linux 的 Intel 或 AMD 电脑选 x64，DGX Spark 等 ARM 设备选 ARM64。图形桌面中需确保解压目录允许执行。</p></details>
+<details><summary>报告在哪里？能看到显卡和内存吗？</summary><p>测完会自动打开本地报告。以后可以在用户主目录的 <code>LebotBench/Reports</code> 中找到 <code>LebotBench.html</code> 和 <code>result.json</code>。报告里能看内存余量、剩余存储、CPU 占用等，系统没有提供的温度或显卡信息会标成未测。要看图形效果，可单独运行报告里的 3D 场景。</p></details>
+<details><summary>四路一起跑，代表能开四个 AI 助手吗？</summary><p>四路测的是电脑同时处理四份本机工作的速度。真实 AI 还受模型、网络、工具和账号配额影响。自动测试可以在相同的题目和时限下，分别记录 1、2、4、8 路的任务合格率与产出。<a href="@@GITHUB@@/blob/@@VERSION@@/AGENTS-BENCH.md" rel="noopener noreferrer" target="_blank">了解自动测试</a></p></details>
+<details><summary>怎样看网络会不会拖慢 AI？</summary><p>使用兼容接口自动测试，打开报告看连接耗时、等到首字的时间，以及有没有遇到限流。首字等待也包含服务排队和模型处理。想单独比较线路，保持模型、工具和账号不变，轮流用两条线路测同一组题。外部工具不提供的数据会留空。</p></details>
+<details><summary>会自动调用付费模型或上传数据吗？</summary><p>本机开发测试只使用临时生成的项目，无需模型账号。自动测试会把公开题目发给你指定的模型或工具，需要先确认调用次数。一次启动外部工具可能多次调用模型，服务商可能收费。报告默认保存在本机，分享前请检查设备和模型信息。</p></details>
+<details><summary>能测本机模型的速度吗？</summary><p>可以在「自动测试」中选择<a href="@@GITHUB@@/blob/@@VERSION@@/LOCALMODEL.md" rel="noopener noreferrer" target="_blank">本机模型专项</a>。它用长短两种输入检查首字等待、输出速度和多路表现。开始前请确认指定服务确实在本机运行，未转发到收费或云端服务。</p></details>
+</div></section>
+</div></main>
+<footer><div class="wrap"><a class="brand" href="#home"><svg><use href="#mark"/></svg>LebotBench</a><span>开源智能体性能测试　·　@@VERSION@@</span><button class="textlink" data-open="rules">测试说明</button></div></footer>
+<dialog id="panel" aria-labelledby="paneltitle"><div class="modal-top"><span class="badge">LebotBench</span><button id="close" aria-label="关闭"><svg class="ic"><use href="#cross"/></svg></button></div><div id="inside"></div></dialog>
+<dialog id="downloads" aria-labelledby="download-title" aria-describedby="download-intro download-tip">
+<div class="modal-top"><span class="badge">LebotBench <span>@@VERSION@@</span></span><button class="dismiss" type="button" aria-label="关闭下载窗口" autofocus><svg class="ic" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<h2 id="download-title">选择电脑系统</h2>
+<p id="download-intro">完整解压后，双击 LebotBench。默认跑本机短测，完成后自动打开报告。</p>
+<p class="run-tip" id="download-tip"><strong>先保存工作，退出其他软件，再单独跑分。</strong>下载、同步等后台任务可能让分数偏低。等电脑空闲后再测更准确。</p>
+<div id="platforms">
+<section data-system="mac" aria-labelledby="mac-title">
+<h3 id="mac-title"><svg class="ic" aria-hidden="true"><use href="#macos"/></svg>macOS<span class="suggestion">本机系统</span></h3>
+<div class="packages">
+<a data-arch="arm64" href="@@DOWNLOADS@@LebotBench-macOS-arm64.zip" download><span>Apple 芯片<small>M 系列 · ZIP</small></span><svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+<a data-arch="x64" href="@@DOWNLOADS@@LebotBench-macOS-x64.zip" download><span>Intel 芯片<small>x64 · ZIP</small></span><svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+</div>
+<p>在“关于本机”里查看芯片型号。此版未经 Apple 公证，首次打开可能看到系统提示。</p>
+</section>
+<section data-system="win" aria-labelledby="win-title">
+<h3 id="win-title"><svg class="ic" aria-hidden="true"><use href="#windows"/></svg>Windows<span class="suggestion">本机系统</span></h3>
+<div class="packages">
+<a data-arch="x64" href="@@DOWNLOADS@@LebotBench-Windows-x64.zip" download><span>Windows x64<small>Intel 或 AMD 64 位 · ZIP</small></span><svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+</div>
+<p>请保留解压后的整个文件夹。此版未签名，Windows 可能显示安全提示。</p>
+</section>
+<section data-system="linux" aria-labelledby="linux-title">
+<h3 id="linux-title"><svg class="ic" aria-hidden="true"><use href="#linux"/></svg>Linux<span class="suggestion">本机系统</span></h3>
+<div class="packages">
+<a data-arch="x64" href="@@DOWNLOADS@@LebotBench-Linux-x64.tar.gz" download><span>Linux x64<small>Intel / AMD · TAR.GZ</small></span><svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+<a data-arch="arm64" href="@@DOWNLOADS@@LebotBench-Linux-arm64.tar.gz" download><span>Linux ARM64<small>如 DGX Spark · TAR.GZ</small></span><svg class="ic" aria-hidden="true"><use href="#save"/></svg></a>
+</div>
+<p>有桌面环境和执行权限时，可双击运行。</p>
+</section>
+</div>
+<div class="download-foot"><svg class="ic" aria-hidden="true"><use href="#globe"/></svg><span>有桌面和默认浏览器即可查看报告。<a href="@@GITHUB@@/releases/download/@@VERSION@@/SHA256SUMS.txt" rel="noopener noreferrer" target="_blank">校验下载包</a></span></div>
+</dialog>
+<noscript>请启用 JavaScript 选择系统和查看实测榜，或直接前往 <a href="@@GITHUB@@/releases/latest">GitHub 下载</a>。</noscript>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@APP@@</script>
+</body></html>
