@@ -26,33 +26,29 @@ def read(name):
     return (here / name).read_text(encoding='utf8')
 
 
-def scores(name, legacy=False):
-    if not legacy and not (here/name).is_file():
+def scores(name):
+    if not (here/name).is_file():
         return {'date': '', 'machines': []}
     data = json.loads(read(name))
     assert re.fullmatch(r'[0-9. /–-]+', data['date'])
-    if legacy:
-        assert isinstance(data['note'], str) and '<' not in data['note']
     rows = data['machines']
     assert len(rows) == 4 and {row['id'] for row in rows} == {'mac','dgx','ryzen','hp'}
-    numeric = ['score','solo','multi','web']
-    numeric += ['first','repeat','ontime'] if legacy else ['game','io','retention','pre','low','high']
+    numeric = ['score','solo','multi','web','game','io','retention','pre','low','high']
     clean = []
     for row in rows:
-        text = ['name','spec']+(['note'] if legacy else [])
+        text = ['name','spec']
         for field in text:
             assert isinstance(row[field],str) and not re.search(r'[<>&]',row[field])
         for field in numeric:
             val=row[field]
-            assert type(val) in [float,int] and math.isfinite(val) and (val >= 0 if field in ('pre','ontime') else val > 0), field
-        if not legacy:
-            assert row['low'] <= row['score'] <= row['high']
-            assert row['pre']<=100 and row['score']==round(row['score'])
+            assert type(val) in [float,int] and math.isfinite(val) and (val >= 0 if field == 'pre' else val > 0), field
+        assert row['low'] <= row['score'] <= row['high']
+        assert row['pre']<=100 and row['score']==round(row['score'])
         clean.append({k: row[k] for k in ['id',*text,*numeric]})
-    return {'date': data['date'], 'machines':clean, **({'note':data['note']} if legacy else {})}
+    return {'date': data['date'], 'machines':clean}
 
 
-data = {'current': scores('v2scores.json'), 'legacy': scores('scores.json',True)}
+data = {'current': scores('v2scores.json')}
 scripts = read('app.js')+'\n'+read('compare.js')
 src = read('index.html').replace('@@APP@@', scripts).replace('@@STYLE@@', read('style.css'))
 src = src.replace('@@GITHUB@@', repo).replace('@@VERSION@@', version)

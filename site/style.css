@@ -87,7 +87,7 @@ h2{font-size:clamp(26px,2.4vw,33px);font-weight:750;letter-spacing:-.04em;line-h
 .more{padding:0 0 17px 66px}
 .more-inner{padding:18px 22px;background:#faf9f6;border-radius:13px}
 .more p{font-size:14px;color:var(--text);margin-bottom:12px}
-.minirows{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.minirows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .minirows small,.minirows b{display:block}
 .minirows small{color:var(--muted);font-size:12px}
 .minirows b{font-size:18px}
@@ -232,14 +232,9 @@ dialog .tiny{font-size:12px;color:var(--muted)}
 .links a:hover,body:has(#rank:target) .links a[href="#rank"],body:has(#choose:target) .links a[href="#choose"],body:has(#fair:target) .links a[href="#fair"],body:has(#compare:target) .links a[href="#compare"],body:has(#qa:target) .links a[href="#qa"]{color:var(--deep)}
 :root{--muted:#69665f;--deep:#bd3b06}
 .tabs button{color:#6a665f}
-.seg{display:inline-flex;align-items:center;gap:4px;padding:4px;background:#efede8;border-radius:14px;flex-shrink:0}
-.seg button{padding:8px 18px;font-size:14px;font-weight:630;line-height:1.4;border-radius:10px;color:var(--muted)}
-.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #332b2110,0 2px 10px #332b210a}
-.seg button:hover{color:var(--deep)}
 .board-notes{display:flex;gap:19px;margin-top:16px;align-items:baseline}
 .board-notes .caption{margin:0}
 .board-notes .stamp{color:#56534d;font-weight:600;letter-spacing:.01em}
-#rank:has([data-edition="current"][aria-pressed=true]) .minirows{grid-template-columns:repeat(5,minmax(0,1fr))}
 .empty{text-align:center;padding:43px 0;color:var(--text)}
 .empty p{margin-top:8px;color:var(--muted);font-size:14px}
 #fair,#compare{margin-top:64px}
@@ -309,17 +304,13 @@ code{font-family:var(--mono);font-size:.94em;overflow-wrap:anywhere}
  .board-notes{gap:13px}
 }
 @media (max-width:760px){
- .seg{margin-top:5px}
- .seg button{font-size:13px;padding:7px 14px}
  .board-notes{display:block;margin-top:12px}
  .board-notes .caption{margin-top:3px}
  #modes{display:grid;gap:0 8px;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 9px 9px;border-bottom-color:#efede8}
- #modes:has(button:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
  #modes button{padding:10px 3px;border-radius:9px}
  #modes button[aria-pressed=true]{background:#fff0e4}
  #modes button[aria-pressed=true]:after{display:none}
  .device{grid-template-columns:20px minmax(0,1fr) auto 13px}
- #rank:has([data-edition="current"][aria-pressed=true]) .minirows{grid-template-columns:1fr 1fr}
  #answers .choice{padding:17px 19px}
  #fair,#compare{margin-top:40px}
  .walkthrough{display:block;margin-top:12px;padding:18px}

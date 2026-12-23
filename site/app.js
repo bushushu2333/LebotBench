@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const D=JSON.parse($('data').textContent);
+const data=JSON.parse($('data').textContent).current;
 const num=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const icon=id=>`<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
 function hardware(k) {
@@ -26,27 +26,18 @@ const modes = {
  web:{title:'做网页用时',tab:'做网页',svg:'globe',unit:'毫秒',fmt:m=>num(m.web,1),value:m=>1/m.web,note:'把 1,200 件商品筛选、排序，做成多页列表，再检查每个按钮。用时越短越快。'},
  io:{title:'整理文件用时',tab:'整理文件',svg:'folder',unit:'毫秒',fmt:m=>num(m.io,1),value:m=>1/m.io,note:'还原项目文件，把 128 个小文件里的内容整理成可搜索的目录。用时越短越快。'}
 };
-const archiveModes = {
- score:{...modes.score,tab:'综合表现',title:'旧版综合分',note:'旧版测量内容和权重与 2.0 不同。只可在这张历史表里比较。'},
- code:{...modes.code,tab:'修改代码',title:'修好一处问题',fmt:m=>num(m.solo),note:'独立计时的交叉检查。定位错误、修好后打包并通过 240 项检查。'},
- multi:{...modes.multi,tab:'批量处理',title:'每秒完成',unit:'个任务',fmt:m=>num(m.multi),note:'同时运行 32 组小任务，搜索文件、改代码并保存结果。每秒完成的任务越多越好。'},
- web:{...modes.web,tab:'操作网页',title:'处理四张表',fmt:m=>num(m.web),note:'在浏览器里操作四张表，共进行 160 组新增、修改、筛选和删除。用时越短越好。'}
-};
 const referenceNote='短测暂以 Mac mini M4 为 100 万分参考。三次校准开始前，CPU 占用为 16.0% 至 22.6%。';
-let archive=false;
 const mini=(title,value)=>`<div><small>${title}</small><b>${value}</b></div>`;
 function details(m) {
- if(archive)return `<div class="more-inner"><p>${m.note} 两次得分分别为 ${num(m.first/1e4,2)} 万和 ${num(m.repeat/1e4,2)} 万，相差 ${num(Math.abs(m.repeat/m.first-1)*100,1)}%。</p>
- <div class="minirows">${mini('修好一处代码问题',num(m.solo)+' 毫秒')}${mini('32 组一起跑',num(m.multi)+' 个 / 秒')}${mini('浏览器操作',num(m.web)+' 毫秒')}${mini('10 分钟按时完成',m.ontime===100?'100%':num(m.ontime,3)+'%')}</div></div>`;
  return `<div class="more-inner"><p>三次得分在 ${num(m.low/10000,2)} 万到 ${num(m.high/10000,2)} 万之间。本次开始前 CPU 占用 ${num(m.pre,1)}%。四类工作一起跑 15 秒，后 5 秒的速度相当于前 5 秒的 ${num(m.retention,1)}%。想判断长时间工作会不会变慢，请单独跑长测。</p>
  <div class="minirows">${mini(modes.code.tab,num(m.solo,1)+' 毫秒')}${mini(modes.multi.tab,num(m.multi,1)+' 份 / 秒')}${mini(modes.web.tab,num(m.web,1)+' 毫秒')}${mini(modes.game.tab,num(m.game,1)+' 毫秒')}${mini(modes.io.tab,num(m.io,1)+' 毫秒')}</div></div>`;
 }
 function draw(k) {
- const m=(archive?archiveModes:modes)[k], sorted=D[archive?'legacy':'current'].machines.slice().sort((a,b)=>m.value(b)-m.value(a));
+ const m=modes[k], sorted=data.machines.slice().sort((a,b)=>m.value(b)-m.value(a));
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===k));
  $('columns').hidden=!sorted.length;
  if(!sorted.length) {
-   $('list').innerHTML='<div class="empty"><b>2.0 短测结果尚未发布</b><p>下载桌面版跑一次本机短测，或切换至旧版存档查看历史实测。</p></div>';
+   $('list').innerHTML='<div class="empty"><b>2.0 短测结果尚未发布</b><p>可下载桌面版，在自己的电脑上试试。</p></div>';
    $('unitnote').textContent=m.note;
    return;
  }
@@ -59,26 +50,17 @@ function draw(k) {
  <div class="more" hidden id="details-${r.id}">${details(r)}</div></div>`).join('');
  $('unitnote').textContent=m.note;
 }
-function edition(which) {
- archive=which==='legacy';
- const tab=archive?archiveModes:modes, data=D[which];
- document.querySelectorAll('[data-edition]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.edition===which));
- $('modes').innerHTML=Object.entries(tab).map(([key,field])=>`<button type="button" data-mode="${key}" aria-pressed="false">${icon(field.svg)}${field.tab}</button>`).join('');
- $('rank-title').textContent=archive?'旧版实测存档':'电脑实测';
- $('board-intro').textContent=archive?'仅保留 0.2 时代的测法和数据，分数不能与 2.0 混用。':'改代码、做网页、模拟闯关、整理文件。选一项，看看哪台电脑更快。';
- $('dateline').textContent=data.machines.length?`${data.date}　·　${data.machines.length} 台实测`:'2.0　·　本机短测';
- $('baseinfo').textContent=archive?data.note+' 每台测两次，共 14 轮。':referenceNote+(data.machines.length?' 每台另测三次，取总分居中的那次展示各项数据。展开可看波动范围，后台负载各不相同。':'');
- draw('score');
-}
+$('modes').innerHTML=Object.entries(modes).map(([key,field])=>`<button type="button" data-mode="${key}" aria-pressed="false">${icon(field.svg)}${field.tab}</button>`).join('');
+$('dateline').textContent=data.machines.length?`${data.date}　·　${data.machines.length} 台实测`:'2.0　·　本机短测';
+$('baseinfo').textContent=referenceNote+(data.machines.length?' 每台另测三次，取总分居中的那次展示各项数据。展开可看波动范围，后台负载各不相同。':'');
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)draw(b.dataset.mode)});
-document.querySelectorAll('[data-edition]').forEach(b=>b.addEventListener('click',()=>edition(b.dataset.edition)));
 $('list').addEventListener('click',e=>{
  const b=e.target.closest('button.device');if(!b)return;
  const el=$(b.getAttribute('aria-controls'));
  el.hidden=!el.hidden;
  b.setAttribute('aria-expanded',String(!el.hidden));
 });
-edition('current');
+draw('score');
 
 const comparisons={
  computer:{label:'同样的活，哪台电脑做得快？',status:'本机短测',variable:'电脑和系统',control:'项目、操作顺序、工具版本和检查标准',
@@ -159,15 +141,6 @@ $('close').onclick=closePanel;
 dialog.addEventListener('cancel',e=>{e.preventDefault();closePanel()});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)closePanel()}});
 function how() {
- if(archive) {
-   show(`<h2 id="paneltitle">旧版分数怎么看？</h2>
-   <p>${D.legacy.note} 每台电脑测两次，合并 14 轮后取各项中位数。以下比例仅用于旧版。</p>
-   <dl><div><dt>同时处理多个任务</dt><dd>30%</dd></div><div><dt>按顺序完成一件事</dt><dd>25%</dd></div><div><dt>查代码、编译和测试</dt><dd>20%</dd></div><div><dt>从资料里找答案</dt><dd>15%</dd></div><div><dt>在网页上操作表格</dt><dd>10%</dd></div></dl>
-   <p>“修改代码”单独计时。连续 10 分钟测试中，32 组任务各自每秒执行 4 次，250 毫秒内完成就算按时。两项都不计入旧版总分。</p>
-   <p class="tiny">旧版和 2.0 测试内容不同，不能直接比较分数。</p>
-   <button class="outline" data-act="close">知道了</button>`);
-   return;
- }
  show(`<h2 id="paneltitle">2.0 开发分怎么算？</h2>
  <p>${referenceNote} 每一项都取三次测量的中位数。参考机重新跑分时，成绩也会随负载变化。</p>
  <dl><div><dt>单独做一份工作</dt><dd>40%</dd></div><div><dt>四份同类工作一起做</dt><dd>35%</dd></div><div><dt>四类工作连续运行</dt><dd>25%</dd></div></dl>
