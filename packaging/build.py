@@ -134,7 +134,8 @@ def build(cache,output,options):
             app=res/'app'
             app.mkdir(parents=True)
             for f in SOURCES:
-                shutil.copyfile(ROOT/f,app/f)
+                source = PACK/'linux.py' if os_name=='Linux' and f=='desktop.py' else ROOT/f
+                shutil.copyfile(source,app/f)
             shutil.copyfile(logo,app/'icon.png')
             spec=LOCK[key]
             runtime(get(cache,key+'.tar.gz',spec),res)

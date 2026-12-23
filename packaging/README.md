@@ -27,7 +27,7 @@ shasum -a 256 LebotBench-* > SHA256SUMS.txt
 
 用 `--target macOS-arm64`、`--target macOS-x64`、`--target Windows-x64`、`--target Linux-arm64` 或 `--target Linux-x64` 可以只生成指定包。构建脚本从 python-build-standalone 的固定发行版本中取得 CPython 运行环境，校验 packaging/runtime-lock.json 里的摘要，带上所需模块、图形库及许可证。工具链、压缩时间和本地签名会影响最终文件摘要。
 
-Mac 的 .app 采用本地临时签名。公开发行前如需 Developer ID 签名和 Apple 公证，请在自己的签名环境完成。Windows 的图标资源已包含在仓库中，如替换图标，可在 packaging/launcher 目录执行 `go run github.com/akavel/rsrc@v0.10.2 -arch amd64 -ico LebotBench.ico -o icon_windows_amd64.syso`。Windows 使用 GUI 子系统。Linux 为 x64 和 ARM64 提供原生启动器和基于 glibc 的运行环境。
+Mac 的 .app 采用本地临时签名。公开发行前如需 Developer ID 签名和 Apple 公证，请在自己的签名环境完成。Windows 的图标资源已包含在仓库中，如替换图标，可在 packaging/launcher 目录执行 `go run github.com/akavel/rsrc@v0.10.2 -arch amd64 -ico LebotBench.ico -o icon_windows_amd64.syso`。Windows 使用 GUI 子系统。Linux 为 x64 和 ARM64 提供原生启动器和基于 glibc 的运行环境。Linux 包把 packaging/linux.py 作为独立桌面入口，优先通过系统 Zenity 显示进度。没有 Zenity 时尝试发送桌面通知，再继续测试。
 
 ## 复核
 
