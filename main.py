@@ -18,6 +18,7 @@ import browserbench
 import scoring
 
 HERE = Path(__file__).resolve().parent
+APP_VERSION = "0.2.0"
 ROUNDS = 7
 PARTS = ("同时做多件事", "逐个处理任务", "检查和运行代码", "从资料里找信息", "浏览器操作")
 
@@ -64,11 +65,14 @@ def summarize(data, base, digest):
     if not same:
         tips.append("你的 Python 版本和参考机不同。想更准确地比较，可以用 "
                     + runtime(ref_env) + " 重测。")
+    if data["environment"]["browser"].startswith("System browser · "):
+        tips.append("本次用系统默认浏览器完成网页操作。不同浏览器的速度可能不同。")
     if not m["quiet"]:
         tips.append("测试时电脑还在忙别的事。建议等同步和其他程序空闲后再测。")
     if m["cv"] > 5:
         tips.append("七轮成绩的波动超过了 5%，如果分数接近，建议再测一次。")
     return {
+        "app_version": APP_VERSION,
         "status": status,
         "score": m["score"],
         "standard_runtime": runtime(ref_env),
@@ -235,7 +239,7 @@ def render(data, summary, points):
 <p>额外的代码修复任务不计分。修好一个问题用了 {s['solo_ticket_ms']:.0f} 毫秒，同时修四个问题共用 {s['four_tickets_ms']:.0f} 毫秒。</p>
 <p>{escape(os_name)} {escape(env['version'])} · {escape(env['arch'])} · {escape(runtime(env))} · {escape(env['browser'])}</p>
 </article>
-<footer><span>LebotBench {escape(data['version'])} · 仅保存在本机</span>
+<footer><span>LebotBench {APP_VERSION} · 计分规则 {escape(data['version'])} · 仅保存在本机</span>
 <a href="result.json" download>保存原始记录</a></footer>
 <p>测试使用预先写好的步骤。分数只反映电脑处理这些任务的速度，无法判断大模型生成文字有多快、回答有多好。</p>
 </main></body></html>"""
@@ -277,7 +281,7 @@ def progress(_label, phase, *details):
         print(phase, *details, flush=True)
 
 
-def main():
+def main(on_event=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-open", action="store_true", help="仅保存结果，不自动打开报告")
     parser.add_argument("--output-dir", type=Path, default=HERE / "results", metavar="目录",
@@ -302,7 +306,18 @@ def main():
         print("Python 版本与参考机不同，报告里会标明这一点。", flush=True)
     original_log = bench.log
     try:
-        bench.log = progress
+        def notify(label, phase, *details):
+            progress(label, phase, *details)
+            if on_event:
+                if details and details[0] == "pre-run CPU %":
+                    on_event(("progress", 0.3, "电脑正在热身，请稍候。"))
+                elif phase == "warm-up":
+                    on_event(("progress", 1, "正在跑第 1 轮，共 7 轮。"))
+                elif details and details[0] == "1 / 32 tasks/s":
+                    done = int(phase.split("/")[0])
+                    msg = f"正在跑第 {done + 1} 轮，共 7 轮。" if done < 7 else "七轮已完成，正在核对结果。"
+                    on_event(("progress", 1 + done, msg))
+        bench.log = notify
         data = bench.run("local", ROUNDS, 0, 32)
     finally:
         bench.log = original_log
@@ -315,8 +330,12 @@ def main():
     report = folder / "LebotBench.html"
     print("本机报告", report)
     print("测试记录", folder / "result.json", flush=True)
-    if not args.no_open and not open_report(report):
+    opened = not args.no_open and open_report(report)
+    if not args.no_open and not opened:
         print("报告已保存。请双击上面的 LebotBench.html 文件查看。")
+    if opened:
+        print("已向系统发送打开本机报告的请求。", flush=True)
+    return report, opened
 
 
 if __name__ == "__main__":
